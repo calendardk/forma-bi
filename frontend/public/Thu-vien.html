@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>AI BI — Thư viện hình ảnh</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#fafafa;--ink:#202126;--muted:#646671;--line:#e1e2e6;--paper:#fff;--accent:#5345bb;--tint:#eeedfb;--shadow:0 2px 8px #27213d06;color-scheme:light}
+:root[data-theme=dark]{--bg:#101115;--ink:#efeff3;--muted:#a9acb6;--line:#303139;--paper:#1b1c21;--accent:#b6afff;--tint:#282648;--shadow:0 2px 8px #0001;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif;margin:0;-webkit-font-smoothing:antialiased}
+.wrap{width:min(1280px,92vw);margin:auto}header{border-bottom:1px solid var(--line)}
+.top,.split,.gridHead,.tools,nav,.tabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top,.split,.gridHead,.tools{justify-content:space-between}
+.top{min-height:72px;padding:14px 0}.brand{font-weight:700;font-size:19px;letter-spacing:-.8px}.brand span{font-weight:400;font-size:14px;color:var(--muted);margin-left:18px;border-left:1px solid var(--line);padding-left:18px;letter-spacing:0}
+button,a,select{font:inherit;color:inherit}button,select,a{cursor:pointer}button,a{background:none;text-decoration:none;border:0;padding:0}button,a,select{border-radius:8px}
+button:hover,a:hover{color:var(--accent)}:focus-visible{outline:3px solid #8c82ec;outline-offset:4px}
+.tabs{gap:2px;padding:3px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.tabs button{padding:5px 12px;font-size:13px;color:var(--muted);border-radius:6px;font-weight:500}
+.tabs button[aria-pressed=true]{background:var(--tint);color:var(--accent)}
+.hero{position:relative;border-radius:19px;overflow:hidden;margin:32px auto 28px;isolation:isolate;display:flex;align-items:center;aspect-ratio:3/1;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;z-index:-1;object-fit:cover}
+.heading{padding:5.4%;max-width:57%}.kicker{font-size:clamp(11px,1vw,14px);letter-spacing:.08em;font-weight:600;color:var(--accent);text-transform:uppercase}h1{font-weight:600;letter-spacing:-.05em;font-size:clamp(29px,4.2vw,62px);margin:10px 0;line-height:1.14}
+p{margin:0;color:var(--muted)}.heading p{font-size:clamp(14px,1.25vw,18px)}
+nav{gap:6px}nav button{padding:7px 13px;font-size:14px;font-weight:500;color:var(--muted);border:1px solid transparent}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+input{font:inherit;font-size:14px;padding:8px 12px;width:192px;background:var(--paper);border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+.gridHead{margin:32px 0 16px;align-items:baseline}.gridHead h2{font-size:20px;letter-spacing:-.5px;font-weight:600;margin:0}
+small{color:var(--muted);font-size:13px}.grid{display:grid;gap:22px 18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+[data-fmt=hero],[data-fmt=strip]{grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-fmt=portrait],[data-fmt=access],[data-fmt=canvas]{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile{text-align:left;min-width:0;display:block}.tile img{width:100%;height:auto;display:block;border-radius:11px;box-shadow:var(--shadow);outline:1px solid #83859624;outline-offset:-1px;transition:opacity .18s}
+.tile:hover img{opacity:.85}.tile .split{margin-top:10px;gap:0 7px}
+.tile b{font-size:15px;font-weight:550}.tile small{font-variant-numeric:tabular-nums;font-size:12px}
+footer{margin:48px auto 0;padding:24px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+dialog{background:var(--paper);color:var(--ink);padding:20px;border:1px solid var(--line);border-radius:15px;width:min(1160px,95vw);max-height:96dvh}
+dialog::backdrop{background:#060710bb;backdrop-filter:blur(6px)}
+dialog img{display:block;width:100%;height:auto;max-height:63dvh;object-fit:contain;margin:16px 0;border-radius:7px}
+dialog strong{font-size:18px;font-weight:600}#details{display:block;overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}dialog button,dialog a{padding:7px 12px;font-size:14px;border:1px solid var(--line)}dialog a{color:var(--accent);background:var(--tint);font-weight:600;border-color:transparent}
+[hidden]{display:none!important}#empty{padding:45px 0}
+@media(max-width:980px){.grid,[data-fmt=hero],[data-fmt=strip],[data-fmt=portrait],[data-fmt=access],[data-fmt=canvas]{grid-template-columns:repeat(2,minmax(0,1fr))}.tools input{flex:1}.heading{padding:4%}.hero{margin:18px auto}.heading p{font-size:13px}.tile b{font-size:14px}.tile small{display:none}}
+@media(max-width:680px){.brand span{display:none}.tabs button{padding:5px 9px}.top{min-height:54px}.heading{max-width:59%}.heading p{display:none}.kicker{font-size:10px}h1{font-size:clamp(19px,5.2vw,30px);margin:4px 0}.hero{aspect-ratio:2.5/1;border-radius:12px}.hero img{object-position:70%}.grid{gap:18px 12px}.gridHead{margin-top:24px}.gridHead h2{font-size:17px}.tile .split{margin-top:6px}.tile b{font-size:13px}nav{flex-wrap:nowrap;overflow:auto;scrollbar-width:none;width:100%}nav button{flex:none;font-size:13px;padding:6px 10px}[data-fmt=hero],[data-fmt=strip]{grid-template-columns:1fr}dialog{padding:12px}dialog strong{font-size:16px}dialog button,dialog a{font-size:13px;padding:7px 8px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><a id="returnHome" href="/#/" style="color:inherit;text-decoration:none">← Về dashboard</a><div class="brand">AI BI<span>Thư viện hình ảnh</span></div><div class="tabs" aria-label="Giao diện"><button data-mode="light">Sáng</button><button data-mode="dark">Tối</button><button data-mode="auto">Theo hệ thống</button></div></div></header>
+<main class="wrap">
+<div class="hero"><img id="banner" alt=""><div class="heading"><div class="kicker">Bộ sưu tập 01</div><h1>Ảnh cho dashboard</h1><p id="stats">40 ảnh WebP · 7 cặp sáng và tối</p></div></div>
+<div class="tools"><nav aria-label="Lọc theo nhóm" id="filters"></nav><input type="search" placeholder="Tìm ảnh…" aria-label="Tìm ảnh" id="search"></div>
+<div id="sections"></div><p id="empty" hidden>Không tìm thấy ảnh phù hợp.</p>
+<footer>Chọn ảnh để xem chi tiết. Dùng phím mũi tên trái và phải để chuyển ảnh, phím Esc để đóng.</footer>
+</main>
+<dialog id="modal" aria-labelledby="title">
+<div class="split"><strong id="title"></strong><button id="close">Đóng</button></div>
+<img id="large" alt="">
+<div class="split"><small id="details"></small><div class="controls">
+<button id="prev">Trước</button><button id="next">Sau</button><button id="pair">Đổi bản</button><a id="download" download>Tải WebP</a>
+</div></div></dialog>
+<script>
+const files=[{"id": 1, "title": "Bìa trang chủ · sáng", "file": "hero-light.webp", "type": "hero", "theme": "light", "w": 2400, "h": 800, "group": "Trang chủ", "pair": 2, "ratio": "3:1", "bytes": 36918, "sha256": "3e033cbecc30939c5ab07f30560141b2babf6be5e96f0f9c96790f86362fbaf0", "sourceSize": [2172, 724], "mean": 0.8717, "leftTextContrast": 15.0}, {"id": 2, "title": "Bìa trang chủ · tối", "file": "hero-dark.webp", "type": "hero", "theme": "dark", "w": 2400, "h": 800, "group": "Trang chủ", "pair": 1, "ratio": "3:1", "bytes": 42676, "sha256": "6f2e02acf7f6f8a768726cb5a785f0a3732e22e5804b7e08cb5af1e964cffa58", "sourceSize": [2172, 724], "mean": 0.0126, "leftTextContrast": 17.64}, {"id": 3, "title": "Ảnh bìa Olist", "file": "cover-olist.webp", "type": "cover", "theme": "", "w": 1600, "h": 900, "group": "Bìa workspace", "pair": 0, "ratio": "16:9", "bytes": 168276, "sha256": "72cb799b58852334d7d8bb19a650d4b43b74ba78ad9e2056b6c31ce800d7b6a8", "sourceSize": [1672, 941], "mean": 0.3343}, {"id": 4, "title": "Ảnh bìa Marketing", "file": "cover-marketing.webp", "type": "cover", "theme": "", "w": 1600, "h": 900, "group": "Bìa workspace", "pair": 0, "ratio": "16:9", "bytes": 71856, "sha256": "d68ad559979aee48244008efb49646a1306ce441028223529a5538051db23229", "sourceSize": [1672, 941], "mean": 0.4052}, {"id": 5, "title": "Ảnh bìa Nhân sự", "file": "cover-people.webp", "type": "cover", "theme": "", "w": 1600, "h": 900, "group": "Bìa workspace", "pair": 0, "ratio": "16:9", "bytes": 290700, "sha256": "21f0c0723e1c963d7ee8fd9e0224fc71f59a6846d8c65d538760575c5e958ddb", "sourceSize": [1672, 941], "mean": 0.265}, {"id": 6, "title": "Mở cuộc trò chuyện · sáng", "file": "ask-light.webp", "type": "chat", "theme": "light", "w": 1800, "h": 600, "group": "Trợ lý AI", "pair": 7, "ratio": "3:1", "bytes": 32330, "sha256": "b09869586fe5fd8340dcf49acec2bf1c4c15068f5dfb935561b268b5a4efd9ae", "sourceSize": [2172, 724], "mean": 0.793, "leftTextContrast": 13.61}, {"id": 7, "title": "Mở cuộc trò chuyện · tối", "file": "ask-dark.webp", "type": "chat", "theme": "dark", "w": 1800, "h": 600, "group": "Trợ lý AI", "pair": 6, "ratio": "3:1", "bytes": 29608, "sha256": "d7b01e350feb797a21146fba5c7d449893ae393505d691044d098073f14a249c", "sourceSize": [2172, 724], "mean": 0.0119, "leftTextContrast": 16.69}, {"id": 8, "title": "Kho tri thức", "file": "feature-knowledge.webp", "type": "feature", "theme": "", "w": 1440, "h": 1080, "group": "Hướng dẫn tính năng", "pair": 0, "ratio": "4:3", "bytes": 224274, "sha256": "ef1ed527b81e4859c69ee7b4a35a89b3851b174f1ec113f55eaef83f231efc03", "sourceSize": [1448, 1086], "mean": 0.2803}, {"id": 9, "title": "Liên kết bảng", "file": "feature-model.webp", "type": "feature", "theme": "", "w": 1440, "h": 1080, "group": "Hướng dẫn tính năng", "pair": 0, "ratio": "4:3", "bytes": 198670, "sha256": "ca375b6bf3b361548e35ce077f66634392ad1265b299ddd9885c11eb7f3a51c9", "sourceSize": [1448, 1086], "mean": 0.3102}, {"id": 10, "title": "Trình sửa dashboard", "file": "feature-editor.webp", "type": "feature", "theme": "", "w": 1440, "h": 1080, "group": "Hướng dẫn tính năng", "pair": 0, "ratio": "4:3", "bytes": 229638, "sha256": "c50ca969e815196760ac04c0ffd64f9a5c68cb6a0eec4d5f52f7b44a77c33f0d", "sourceSize": [1448, 1086], "mean": 0.3447}, {"id": 11, "title": "Nhập file", "file": "feature-upload.webp", "type": "feature", "theme": "", "w": 1440, "h": 1080, "group": "Hướng dẫn tính năng", "pair": 0, "ratio": "4:3", "bytes": 135206, "sha256": "08874477e3f91ea9273908332d8fad1952b18601d692c017c1f42933dbc409ae", "sourceSize": [1448, 1086], "mean": 0.2734}, {"id": 12, "title": "Kết nối cơ sở dữ liệu", "file": "feature-database.webp", "type": "feature", "theme": "", "w": 1440, "h": 1080, "group": "Hướng dẫn tính năng", "pair": 0, "ratio": "4:3", "bytes": 127708, "sha256": "80db12ff422c5b3ac580528f9755fecc548e97db63f52d338e6be6f09213d48d", "sourceSize": [1448, 1086], "mean": 0.1677}, {"id": 13, "title": "Định nghĩa KPI", "file": "feature-metrics.webp", "type": "feature", "theme": "", "w": 1440, "h": 1080, "group": "Hướng dẫn tính năng", "pair": 0, "ratio": "4:3", "bytes": 168924, "sha256": "d26a2a0dded8abba80127f7e045b966e5aac508e4564829cbb255e948f18e8e7", "sourceSize": [1448, 1086], "mean": 0.2232}, {"id": 14, "title": "Chào mừng · sáng", "file": "welcome-light.webp", "type": "access", "theme": "light", "w": 1440, "h": 1800, "group": "Chào mừng", "pair": 15, "ratio": "4:5", "bytes": 147444, "sha256": "2742aaa4c05c7df97091672138325740b4cd0b467f63b65436b059a63ddc9cd2", "sourceSize": [1122, 1402], "mean": 0.3692}, {"id": 15, "title": "Chào mừng · tối", "file": "welcome-dark.webp", "type": "access", "theme": "dark", "w": 1440, "h": 1800, "group": "Chào mừng", "pair": 14, "ratio": "4:5", "bytes": 136640, "sha256": "608060e195cc60fbc88ca36a0a0cbb6a607320bd9078d8529abaae2fd262d41c", "sourceSize": [1122, 1402], "mean": 0.0404}, {"id": 16, "title": "Bán lẻ", "file": "cover-retail.webp", "type": "cover", "theme": "", "w": 1600, "h": 900, "group": "Bìa workspace", "pair": 0, "ratio": "16:9", "bytes": 179686, "sha256": "c6c24820acc7b28bfd2f0e6c404f52e2f435241d6a8b6dc14e941abd9478212e", "sourceSize": [1672, 941], "mean": 0.2598}, {"id": 17, "title": "Tài chính", "file": "cover-finance.webp", "type": "cover", "theme": "", "w": 1600, "h": 900, "group": "Bìa workspace", "pair": 0, "ratio": "16:9", "bytes": 186192, "sha256": "432df562771ec6096d612c1c56407ad6df0efea62a132d8418778f5903ef157d", "sourceSize": [1672, 941], "mean": 0.2045}, {"id": 18, "title": "Vận tải", "file": "cover-logistics.webp", "type": "cover", "theme": "", "w": 1600, "h": 900, "group": "Bìa workspace", "pair": 0, "ratio": "16:9", "bytes": 241886, "sha256": "8009c0c1ec1a371ec98a8379042e0e3ddf3cc526e6c5c97de27423f7839d7dc4", "sourceSize": [1672, 941], "mean": 0.1977}, {"id": 19, "title": "Sản xuất", "file": "cover-factory.webp", "type": "cover", "theme": "", "w": 1600, "h": 900, "group": "Bìa workspace", "pair": 0, "ratio": "16:9", "bytes": 113168, "sha256": "0aeb0a534bea0f9655ebe80663ba1ed3f62c5f219c2d2c823060a77a18719360", "sourceSize": [1672, 941], "mean": 0.1733}, {"id": 20, "title": "Giáo dục", "file": "cover-education.webp", "type": "cover", "theme": "", "w": 1600, "h": 900, "group": "Bìa workspace", "pair": 0, "ratio": "16:9", "bytes": 133934, "sha256": "f958ecf09b07e8186e260f4dc12775a8b3e59038881b1404c7093090f20a50f0", "sourceSize": [1672, 941], "mean": 0.3162}, {"id": 21, "title": "Năng lượng", "file": "cover-energy.webp", "type": "cover", "theme": "", "w": 1600, "h": 900, "group": "Bìa workspace", "pair": 0, "ratio": "16:9", "bytes": 198726, "sha256": "38b42bd4a1e56a3ec72ac477613ec55284dadb5c9b84fe084ac3c2ef829f526a", "sourceSize": [1672, 941], "mean": 0.2798}, {"id": 22, "title": "Lưu trú", "file": "cover-hospitality.webp", "type": "cover", "theme": "", "w": 1600, "h": 900, "group": "Bìa workspace", "pair": 0, "ratio": "16:9", "bytes": 203392, "sha256": "f1abc3758aabcd16122684c33cadf72ed32c412fd5c4ab2205990c7384810c91", "sourceSize": [1672, 941], "mean": 0.2125}, {"id": 23, "title": "Nông nghiệp", "file": "cover-agriculture.webp", "type": "cover", "theme": "", "w": 1600, "h": 900, "group": "Bìa workspace", "pair": 0, "ratio": "16:9", "bytes": 194330, "sha256": "065f834052cdd347bbbf709ff71aea727ded3198850ef2fcb77f69e07a437217", "sourceSize": [1672, 941], "mean": 0.2763}, {"id": 24, "title": "Sản phẩm số", "file": "cover-digital.webp", "type": "cover", "theme": "", "w": 1600, "h": 900, "group": "Bìa workspace", "pair": 0, "ratio": "16:9", "bytes": 106194, "sha256": "6baf6f41c1794dda8ffc9b40ac29e0535e7fa10192a867fc4cf4eb2a6db9d72c", "sourceSize": [1672, 941], "mean": 0.251}, {"id": 25, "title": "Nền Kính mờ · sáng", "file": "bg-frost-light.webp", "type": "canvas", "theme": "light", "w": 2560, "h": 1440, "group": "Nền dashboard", "pair": 26, "ratio": "16:9", "bytes": 140872, "sha256": "2e5ae062b90195d4d00f7ef9d043519f911f33bc16ea0f5047c30c368d36ef02", "sourceSize": [1672, 941], "mean": 0.9191, "centerSpread": 0.00513}, {"id": 26, "title": "Nền Kính mờ · tối", "file": "bg-frost-dark.webp", "type": "canvas", "theme": "dark", "w": 2560, "h": 1440, "group": "Nền dashboard", "pair": 25, "ratio": "16:9", "bytes": 94326, "sha256": "701972bf3468b0379cebea15bd417a959cff0dfc7343a4eb340fb9065aef2f52", "sourceSize": [1672, 941], "mean": 0.0062, "centerSpread": 0.00026}, {"id": 27, "title": "Nền Giấy ép · sáng", "file": "bg-paper-light.webp", "type": "canvas", "theme": "light", "w": 2560, "h": 1440, "group": "Nền dashboard", "pair": 28, "ratio": "16:9", "bytes": 264030, "sha256": "c35c20867c93bd26bcd2fdaf0ec59482053cd82b046ea0f0ffcafd16a2c4b188", "sourceSize": [1672, 941], "mean": 0.918, "centerSpread": 0.00927}, {"id": 28, "title": "Nền Giấy ép · tối", "file": "bg-paper-dark.webp", "type": "canvas", "theme": "dark", "w": 2560, "h": 1440, "group": "Nền dashboard", "pair": 27, "ratio": "16:9", "bytes": 172010, "sha256": "b49d57487c72eba7a745d15161c7e4bac8d170d23e405c9273f0c9d963ebd8bb", "sourceSize": [1672, 941], "mean": 0.0086, "centerSpread": 0.00052}, {"id": 29, "title": "Nền Lụa · sáng", "file": "bg-silk-light.webp", "type": "canvas", "theme": "light", "w": 2560, "h": 1440, "group": "Nền dashboard", "pair": 30, "ratio": "16:9", "bytes": 131312, "sha256": "83166df4116889ee5cf9d6b07880e26e04e0db0d8e99c335f765fb853198b515", "sourceSize": [1672, 941], "mean": 0.9193, "centerSpread": 0.00493}, {"id": 30, "title": "Nền Lụa · tối", "file": "bg-silk-dark.webp", "type": "canvas", "theme": "dark", "w": 2560, "h": 1440, "group": "Nền dashboard", "pair": 29, "ratio": "16:9", "bytes": 69182, "sha256": "c5cbb138ac3ee4610905a8ad80f159679f4385fb82bcfc41066462fa2a784dd8", "sourceSize": [1671, 941], "mean": 0.0069, "centerSpread": 0.00028}, {"id": 31, "title": "Nền Đá mịn · sáng", "file": "bg-stone-light.webp", "type": "canvas", "theme": "light", "w": 2560, "h": 1440, "group": "Nền dashboard", "pair": 32, "ratio": "16:9", "bytes": 329352, "sha256": "f0e18f658895b15c5521e925852e2c5184372d5bfcfc8aff5d5d6a1ae693cccc", "sourceSize": [1672, 941], "mean": 0.8818, "centerSpread": 0.01472}, {"id": 32, "title": "Nền Đá mịn · tối", "file": "bg-stone-dark.webp", "type": "canvas", "theme": "dark", "w": 2560, "h": 1440, "group": "Nền dashboard", "pair": 31, "ratio": "16:9", "bytes": 146534, "sha256": "ada7bb88da0af87d65b1cb737347a7cdce695937c3bb48b3236d96dcdb560fe3", "sourceSize": [1672, 941], "mean": 0.0066, "centerSpread": 0.00039}, {"id": 33, "title": "Bìa Chiến lược", "file": "report-strategy.webp", "type": "portrait", "theme": "", "w": 1600, "h": 2000, "group": "Ảnh dọc báo cáo", "pair": 0, "ratio": "4:5", "bytes": 188070, "sha256": "02a1e979db714bee26f11ac5323dcff03966acb1b5674dbd9344cae7df132c44", "sourceSize": [1122, 1402], "mean": 0.2452}, {"id": 34, "title": "Bìa Chuỗi cung ứng", "file": "report-supply.webp", "type": "portrait", "theme": "", "w": 1600, "h": 2000, "group": "Ảnh dọc báo cáo", "pair": 0, "ratio": "4:5", "bytes": 343652, "sha256": "286428c84f22a7eed3b26c0a67e9c6ca3335a765f0ff8d13580e3736be1d91c2", "sourceSize": [1122, 1402], "mean": 0.1545}, {"id": 35, "title": "Bìa Hợp tác", "file": "report-collaboration.webp", "type": "portrait", "theme": "", "w": 1600, "h": 2000, "group": "Ảnh dọc báo cáo", "pair": 0, "ratio": "4:5", "bytes": 359214, "sha256": "2b501a41fdb0b37bc3fdd3556594e37ea943f2dbabfadad6b99a3cbc8dd8db87", "sourceSize": [1122, 1402], "mean": 0.2531}, {"id": 36, "title": "Bìa Môi trường", "file": "report-environment.webp", "type": "portrait", "theme": "", "w": 1600, "h": 2000, "group": "Ảnh dọc báo cáo", "pair": 0, "ratio": "4:5", "bytes": 350114, "sha256": "a73353621eb5397aea2e729d13f641dbf9b7fed6514b76edfcda05f02405c7b4", "sourceSize": [1122, 1402], "mean": 0.198}, {"id": 37, "title": "Đầu trang Đơn hàng", "file": "strip-orders.webp", "type": "strip", "theme": "", "w": 2560, "h": 640, "group": "Đầu trang báo cáo", "pair": 0, "ratio": "4:1", "bytes": 113088, "sha256": "ded4dc4470c1f524a1812ce5d8064de295d5d09987139c7481887afa7232eb5d", "sourceSize": [2172, 724], "mean": 0.6275, "leftTextContrast": 8.57}, {"id": 38, "title": "Đầu trang Tăng trưởng", "file": "strip-growth.webp", "type": "strip", "theme": "", "w": 2560, "h": 640, "group": "Đầu trang báo cáo", "pair": 0, "ratio": "4:1", "bytes": 73810, "sha256": "5284d5dfcc7607845f1a0d33f21ec598b86001ff354c87efe807d43ab0ade9e4", "sourceSize": [2172, 724], "mean": 0.6682, "leftTextContrast": 8.84}, {"id": 39, "title": "Đầu trang Vận hành", "file": "strip-operations.webp", "type": "strip", "theme": "", "w": 2560, "h": 640, "group": "Đầu trang báo cáo", "pair": 0, "ratio": "4:1", "bytes": 58420, "sha256": "8de0f5c21c0828eb69402adb0fcd4ca49e2e0079ea46bea36ff159a7ec9abc25", "sourceSize": [2172, 724], "mean": 0.642, "leftTextContrast": 7.24}, {"id": 40, "title": "Đầu trang Chiến dịch", "file": "strip-campaign.webp", "type": "strip", "theme": "", "w": 2560, "h": 640, "group": "Đầu trang báo cáo", "pair": 0, "ratio": "4:1", "bytes": 59054, "sha256": "c15b424105b963092b63ede50f4be666f96d91fb7c0b977dde4187933a592596", "sourceSize": [2172, 724], "mean": 0.598, "leftTextContrast": 10.17}];
+const $=id=>document.getElementById(id);
+const presets=[
+ ['cover','Bìa dự án','Theo lĩnh vực'],
+ ['hero','Trang chủ và trợ lý AI','Banner'],
+ ['feature','Tính năng','Tính năng'],
+ ['access','Chào mừng','Chào mừng'],
+ ['canvas','Nền dashboard','Nền'],
+ ['portrait','Ảnh dọc báo cáo','Ảnh dọc'],
+ ['strip','Đầu trang báo cáo','Đầu trang']
+];
+const all=[['all','Tất cả','Tất cả'],...presets];
+const systemTheme=matchMedia('(prefers-color-scheme:dark)');
+let filter='all',visible=[],current,anchor,mode='auto';
+const norm=s=>s.toLowerCase().replaceAll('đ','d').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const url=a=>'images/'+a.file;
+const dims=a=>a.w+' × '+a.h;
+function setMode(m){
+ mode=m;
+ const active=m==='auto'?(systemTheme.matches?'dark':'light'):m;
+ document.documentElement.dataset.theme=active;
+ $('banner').src=url(files[active==='dark'?1:0]);
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',m===b.dataset.mode));
+}
+systemTheme.addEventListener('change',()=>{if(mode==='auto')setMode(mode)});
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+function element(name,cls='',label=''){
+ const n=document.createElement(name);
+ if(cls)n.className=cls;
+ if(label)n.textContent=label;
+ return n;
+}
+for(const [id,group,caption] of all){
+ const b=element('button','',caption);
+ b.dataset.key=id;
+ b.onclick=()=>{filter=id;render()};
+ $('filters').append(b);
+}
+function card(a){
+ const b=element('button','tile');
+ const img=element('img');
+ img.width=a.w;img.height=a.h;img.loading='lazy';img.src=url(a);img.alt='';
+ const line=element('div','split');
+ line.append(element('b','',a.title.replace('Ảnh bìa ','')),element('small','',dims(a)));
+ b.append(img,line);
+ b.onclick=()=>{anchor=a;show(a)};
+ return b;
+}
+function render(){
+ const q=norm($('search').value.trim());
+ const gallery=$('sections');
+ gallery.replaceChildren();
+ visible=[];
+ for(const b of $('filters').children)b.setAttribute('aria-pressed',filter===b.dataset.key);
+ for(const [id,name] of presets){
+   if(filter!=='all'&&id!==filter)continue;
+   const subset=files.filter(a=>(a.type==='chat'?'hero':a.type)===id && norm([a.title,a.group,a.file,name].join(' ')).includes(q));
+   if(!subset.length)continue;
+   visible.push(...subset);
+   const head=element('div','gridHead');
+   head.append(element('h2','',name),element('small','',subset.length+' ảnh  ·  '+subset[0].ratio));
+   const grid=element('div','grid');
+   grid.dataset.fmt=id;
+   grid.append(...subset.map(card));
+   gallery.append(head,grid);
+ }
+ $('empty').hidden=!!visible.length;
+}
+function show(a){
+ current=a;
+ $('title').textContent=a.title;
+ $('large').src=url(a);$('large').alt=a.title;
+ const link=element('a','','Tải WebP');
+ link.id='download';link.href=url(a);link.download=a.file;
+ link.setAttribute('aria-label','Tải WebP '+a.file);
+ $('download').replaceWith(link);
+ $('details').textContent=a.file+'  ·  '+dims(a)+' px  ·  '+Math.round(a.bytes/1000)+' KB';
+ $('pair').hidden=!a.pair;
+ $('pair').textContent=a.theme==='dark'?'Xem bản sáng':'Xem bản tối';
+ $('next').hidden=$('prev').hidden=visible.length<2;
+ if(!$('modal').open)$('modal').showModal();
+}
+function step(jump){
+ if(visible.length<2)return;
+ const offset=visible.includes(current)?visible.indexOf(current):visible.indexOf(anchor);
+ anchor=visible[(offset+jump+visible.length)%visible.length];
+ show(anchor);
+}
+$('next').onclick=()=>step(1);
+$('prev').onclick=()=>step(-1);
+$('pair').onclick=()=>show(files[current.pair-1]);
+$('close').onclick=()=>$('modal').close();
+$('modal').onkeydown=e=>{
+ if(e.key==='ArrowLeft')step(-1);
+ if(e.key==='ArrowRight')step(1);
+};
+$('search').oninput=render;
+$('stats').textContent=files.length+' ảnh WebP  ·  7 cặp sáng và tối  ·  '+(files.reduce((sum,a)=>sum+a.bytes,0)/1000000).toLocaleString('vi-VN',{maximumFractionDigits:1})+' MB';
+setMode(mode);
+render();
+</script>
+<script>if(location.protocol==='file:')document.getElementById('returnHome').href='http://127.0.0.1:8765/#/'</script></body>
+</html>

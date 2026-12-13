@@ -1,0 +1,205 @@
+﻿id,ten_khach,phan_khuc,tinh_thanh,kenh_dang_ky
+1001,Khách hàng 1001,Phổ thông,Hà Nội,Cửa hàng
+1002,Khách hàng 1002,Thân thiết,TP.HCM,Website
+1003,Khách hàng 1003,Phổ thông,Cần Thơ,Website
+1004,Khách hàng 1004,Phổ thông,Hà Nội,Website
+1005,Khách hàng 1005,VIP,TP.HCM,Website
+1006,Khách hàng 1006,Phổ thông,Bình Dương,Mạng xã hội
+1007,Khách hàng 1007,Thân thiết,Cần Thơ,Cửa hàng
+1008,Khách hàng 1008,Phổ thông,Hà Nội,App di động
+1009,Khách hàng 1009,Phổ thông,Đà Nẵng,Cửa hàng
+1010,Khách hàng 1010,Thân thiết,Đà Nẵng,Website
+1011,Khách hàng 1011,VIP,Hà Nội,Cửa hàng
+1012,Khách hàng 1012,Phổ thông,Cần Thơ,Cửa hàng
+1013,Khách hàng 1013,Phổ thông,Bình Dương,Mạng xã hội
+1014,Khách hàng 1014,Phổ thông,Hải Phòng,Website
+1015,Khách hàng 1015,Phổ thông,Bình Dương,Cửa hàng
+1016,Khách hàng 1016,Phổ thông,Bình Dương,Website
+1017,Khách hàng 1017,VIP,TP.HCM,Cửa hàng
+1018,Khách hàng 1018,Khách mới,TP.HCM,Website
+1019,Khách hàng 1019,Thân thiết,Hải Phòng,Cửa hàng
+1020,Khách hàng 1020,Thân thiết,Đà Nẵng,App di động
+1021,Khách hàng 1021,Phổ thông,Bình Dương,Website
+1022,Khách hàng 1022,Phổ thông,TP.HCM,App di động
+1023,Khách hàng 1023,Thân thiết,Hải Phòng,Cửa hàng
+1024,Khách hàng 1024,Khách mới,Bình Dương,App di động
+1025,Khách hàng 1025,Phổ thông,Hà Nội,App di động
+1026,Khách hàng 1026,Phổ thông,Đà Nẵng,Mạng xã hội
+1027,Khách hàng 1027,Thân thiết,TP.HCM,Cửa hàng
+1028,Khách hàng 1028,Thân thiết,Hải Phòng,Mạng xã hội
+1029,Khách hàng 1029,Khách mới,Bình Dương,Mạng xã hội
+1030,Khách hàng 1030,VIP,TP.HCM,App di động
+1031,Khách hàng 1031,Phổ thông,Cần Thơ,Cửa hàng
+1032,Khách hàng 1032,Phổ thông,Hải Phòng,Mạng xã hội
+1033,Khách hàng 1033,Thân thiết,TP.HCM,Mạng xã hội
+1034,Khách hàng 1034,VIP,Hà Nội,Website
+1035,Khách hàng 1035,Thân thiết,TP.HCM,Mạng xã hội
+1036,Khách hàng 1036,Phổ thông,Hải Phòng,Mạng xã hội
+1037,Khách hàng 1037,Phổ thông,Hải Phòng,Cửa hàng
+1038,Khách hàng 1038,Khách mới,Hà Nội,Website
+1039,Khách hàng 1039,Phổ thông,Cần Thơ,Cửa hàng
+1040,Khách hàng 1040,Phổ thông,Đà Nẵng,Website
+1041,Khách hàng 1041,Thân thiết,TP.HCM,Mạng xã hội
+1042,Khách hàng 1042,VIP,Bình Dương,Cửa hàng
+1043,Khách hàng 1043,Khách mới,TP.HCM,Website
+1044,Khách hàng 1044,Khách mới,Đà Nẵng,App di động
+1045,Khách hàng 1045,Thân thiết,TP.HCM,Website
+1046,Khách hàng 1046,Phổ thông,Hải Phòng,Website
+1047,Khách hàng 1047,VIP,Đà Nẵng,Cửa hàng
+1048,Khách hàng 1048,Thân thiết,TP.HCM,Website
+1049,Khách hàng 1049,VIP,Hải Phòng,Website
+1050,Khách hàng 1050,Khách mới,Cần Thơ,App di động
+1051,Khách hàng 1051,VIP,Hải Phòng,App di động
+1052,Khách hàng 1052,Thân thiết,Cần Thơ,Mạng xã hội
+1053,Khách hàng 1053,Khách mới,Cần Thơ,App di động
+1054,Khách hàng 1054,Phổ thông,Hải Phòng,Cửa hàng
+1055,Khách hàng 1055,Thân thiết,Cần Thơ,Mạng xã hội
+1056,Khách hàng 1056,VIP,TP.HCM,Website
+1057,Khách hàng 1057,Thân thiết,Cần Thơ,App di động
+1058,Khách hàng 1058,Phổ thông,Hà Nội,Website
+1059,Khách hàng 1059,Phổ thông,Hà Nội,App di động
+1060,Khách hàng 1060,VIP,Hà Nội,Cửa hàng
+1061,Khách hàng 1061,VIP,TP.HCM,Cửa hàng
+1062,Khách hàng 1062,Phổ thông,TP.HCM,App di động
+1063,Khách hàng 1063,Phổ thông,Cần Thơ,Mạng xã hội
+1064,Khách hàng 1064,Thân thiết,Hải Phòng,Mạng xã hội
+1065,Khách hàng 1065,Thân thiết,Hà Nội,Mạng xã hội
+1066,Khách hàng 1066,Thân thiết,Hải Phòng,Mạng xã hội
+1067,Khách hàng 1067,Khách mới,Hà Nội,Website
+1068,Khách hàng 1068,VIP,Bình Dương,Cửa hàng
+1069,Khách hàng 1069,Phổ thông,Hà Nội,App di động
+1070,Khách hàng 1070,Thân thiết,Cần Thơ,Mạng xã hội
+1071,Khách hàng 1071,VIP,TP.HCM,Cửa hàng
+1072,Khách hàng 1072,Phổ thông,Hà Nội,Mạng xã hội
+1073,Khách hàng 1073,Phổ thông,Cần Thơ,Website
+1074,Khách hàng 1074,VIP,Cần Thơ,Website
+1075,Khách hàng 1075,Khách mới,TP.HCM,App di động
+1076,Khách hàng 1076,Thân thiết,Hải Phòng,App di động
+1077,Khách hàng 1077,Khách mới,Hà Nội,App di động
+1078,Khách hàng 1078,Thân thiết,Hải Phòng,Cửa hàng
+1079,Khách hàng 1079,Khách mới,Hải Phòng,Cửa hàng
+1080,Khách hàng 1080,Thân thiết,Bình Dương,Mạng xã hội
+1081,Khách hàng 1081,Thân thiết,Đà Nẵng,App di động
+1082,Khách hàng 1082,Khách mới,Cần Thơ,Website
+1083,Khách hàng 1083,Phổ thông,Hà Nội,Website
+1084,Khách hàng 1084,Phổ thông,Cần Thơ,App di động
+1085,Khách hàng 1085,VIP,Cần Thơ,Website
+1086,Khách hàng 1086,Khách mới,Hà Nội,Website
+1087,Khách hàng 1087,Phổ thông,TP.HCM,Mạng xã hội
+1088,Khách hàng 1088,VIP,Cần Thơ,App di động
+1089,Khách hàng 1089,Phổ thông,Hà Nội,Website
+1090,Khách hàng 1090,Thân thiết,Cần Thơ,Cửa hàng
+1091,Khách hàng 1091,Khách mới,TP.HCM,Cửa hàng
+1092,Khách hàng 1092,Thân thiết,Hải Phòng,App di động
+1093,Khách hàng 1093,Phổ thông,Đà Nẵng,Mạng xã hội
+1094,Khách hàng 1094,Thân thiết,Hà Nội,Website
+1095,Khách hàng 1095,Phổ thông,Cần Thơ,Website
+1096,Khách hàng 1096,VIP,TP.HCM,Cửa hàng
+1097,Khách hàng 1097,VIP,Đà Nẵng,Website
+1098,Khách hàng 1098,Khách mới,Đà Nẵng,Cửa hàng
+1099,Khách hàng 1099,Thân thiết,Cần Thơ,Cửa hàng
+1100,Khách hàng 1100,Phổ thông,Bình Dương,Website
+1101,Khách hàng 1101,Phổ thông,Cần Thơ,Cửa hàng
+1102,Khách hàng 1102,Khách mới,Hà Nội,App di động
+1103,Khách hàng 1103,Thân thiết,Hà Nội,App di động
+1104,Khách hàng 1104,Thân thiết,Cần Thơ,App di động
+1105,Khách hàng 1105,Phổ thông,TP.HCM,Cửa hàng
+1106,Khách hàng 1106,Phổ thông,Đà Nẵng,Website
+1107,Khách hàng 1107,VIP,Hải Phòng,Cửa hàng
+1108,Khách hàng 1108,VIP,Đà Nẵng,App di động
+1109,Khách hàng 1109,Phổ thông,Đà Nẵng,App di động
+1110,Khách hàng 1110,Phổ thông,Cần Thơ,Mạng xã hội
+1111,Khách hàng 1111,Phổ thông,Hà Nội,Website
+1112,Khách hàng 1112,Khách mới,Bình Dương,App di động
+1113,Khách hàng 1113,Phổ thông,Đà Nẵng,App di động
+1114,Khách hàng 1114,Thân thiết,Hà Nội,Cửa hàng
+1115,Khách hàng 1115,Thân thiết,Hà Nội,Cửa hàng
+1116,Khách hàng 1116,Thân thiết,TP.HCM,Website
+1117,Khách hàng 1117,Thân thiết,Cần Thơ,Mạng xã hội
+1118,Khách hàng 1118,Khách mới,Bình Dương,App di động
+1119,Khách hàng 1119,Khách mới,TP.HCM,App di động
+1120,Khách hàng 1120,Khách mới,TP.HCM,Mạng xã hội
+1121,Khách hàng 1121,VIP,Bình Dương,Cửa hàng
+1122,Khách hàng 1122,Phổ thông,Hải Phòng,App di động
+1123,Khách hàng 1123,Thân thiết,Bình Dương,Website
+1124,Khách hàng 1124,Thân thiết,Hà Nội,Mạng xã hội
+1125,Khách hàng 1125,Thân thiết,Hải Phòng,Cửa hàng
+1126,Khách hàng 1126,Thân thiết,TP.HCM,App di động
+1127,Khách hàng 1127,VIP,TP.HCM,Mạng xã hội
+1128,Khách hàng 1128,Thân thiết,Hà Nội,Cửa hàng
+1129,Khách hàng 1129,Thân thiết,Cần Thơ,Mạng xã hội
+1130,Khách hàng 1130,Phổ thông,Cần Thơ,Cửa hàng
+1131,Khách hàng 1131,Khách mới,Hà Nội,Cửa hàng
+1132,Khách hàng 1132,Thân thiết,Đà Nẵng,Website
+1133,Khách hàng 1133,VIP,Hải Phòng,Cửa hàng
+1134,Khách hàng 1134,Phổ thông,Đà Nẵng,Mạng xã hội
+1135,Khách hàng 1135,Phổ thông,Cần Thơ,Website
+1136,Khách hàng 1136,Thân thiết,Cần Thơ,App di động
+1137,Khách hàng 1137,Thân thiết,Bình Dương,Mạng xã hội
+1138,Khách hàng 1138,VIP,Cần Thơ,App di động
+1139,Khách hàng 1139,Thân thiết,Hà Nội,Cửa hàng
+1140,Khách hàng 1140,Phổ thông,Bình Dương,Website
+1141,Khách hàng 1141,Phổ thông,Đà Nẵng,Cửa hàng
+1142,Khách hàng 1142,Phổ thông,Đà Nẵng,Mạng xã hội
+1143,Khách hàng 1143,Phổ thông,Cần Thơ,App di động
+1144,Khách hàng 1144,Thân thiết,Bình Dương,Mạng xã hội
+1145,Khách hàng 1145,Phổ thông,TP.HCM,Cửa hàng
+1146,Khách hàng 1146,Thân thiết,Hà Nội,Cửa hàng
+1147,Khách hàng 1147,Thân thiết,Hải Phòng,Cửa hàng
+1148,Khách hàng 1148,Phổ thông,Hải Phòng,App di động
+1149,Khách hàng 1149,Phổ thông,Bình Dương,App di động
+1150,Khách hàng 1150,Phổ thông,Đà Nẵng,Cửa hàng
+1151,Khách hàng 1151,VIP,TP.HCM,Cửa hàng
+1152,Khách hàng 1152,Thân thiết,TP.HCM,App di động
+1153,Khách hàng 1153,VIP,TP.HCM,Mạng xã hội
+1154,Khách hàng 1154,Phổ thông,Hà Nội,Mạng xã hội
+1155,Khách hàng 1155,Thân thiết,Bình Dương,App di động
+1156,Khách hàng 1156,Phổ thông,Hải Phòng,Mạng xã hội
+1157,Khách hàng 1157,Thân thiết,TP.HCM,Website
+1158,Khách hàng 1158,Khách mới,Hà Nội,Mạng xã hội
+1159,Khách hàng 1159,Thân thiết,Bình Dương,Mạng xã hội
+1160,Khách hàng 1160,VIP,TP.HCM,Website
+1161,Khách hàng 1161,Phổ thông,Hải Phòng,Cửa hàng
+1162,Khách hàng 1162,Khách mới,Hải Phòng,Mạng xã hội
+1163,Khách hàng 1163,Phổ thông,Cần Thơ,Mạng xã hội
+1164,Khách hàng 1164,Khách mới,Bình Dương,Mạng xã hội
+1165,Khách hàng 1165,Phổ thông,TP.HCM,Cửa hàng
+1166,Khách hàng 1166,Phổ thông,Cần Thơ,Mạng xã hội
+1167,Khách hàng 1167,Phổ thông,Đà Nẵng,Mạng xã hội
+1168,Khách hàng 1168,VIP,Đà Nẵng,App di động
+1169,Khách hàng 1169,Thân thiết,Đà Nẵng,Website
+1170,Khách hàng 1170,VIP,TP.HCM,Mạng xã hội
+1171,Khách hàng 1171,Phổ thông,Bình Dương,App di động
+1172,Khách hàng 1172,VIP,Hải Phòng,Cửa hàng
+1173,Khách hàng 1173,Phổ thông,Hải Phòng,Website
+1174,Khách hàng 1174,Thân thiết,Hải Phòng,Mạng xã hội
+1175,Khách hàng 1175,Khách mới,Cần Thơ,Website
+1176,Khách hàng 1176,Khách mới,Cần Thơ,Mạng xã hội
+1177,Khách hàng 1177,Phổ thông,Đà Nẵng,Cửa hàng
+1178,Khách hàng 1178,Phổ thông,Hải Phòng,App di động
+1179,Khách hàng 1179,Phổ thông,Đà Nẵng,Mạng xã hội
+1180,Khách hàng 1180,Phổ thông,Hải Phòng,Cửa hàng
+1181,Khách hàng 1181,Phổ thông,Hải Phòng,App di động
+1182,Khách hàng 1182,Phổ thông,TP.HCM,Website
+1183,Khách hàng 1183,Khách mới,Cần Thơ,Website
+1184,Khách hàng 1184,VIP,Hải Phòng,App di động
+1185,Khách hàng 1185,Khách mới,TP.HCM,Website
+1186,Khách hàng 1186,Thân thiết,Đà Nẵng,App di động
+1187,Khách hàng 1187,Phổ thông,Đà Nẵng,Mạng xã hội
+1188,Khách hàng 1188,Thân thiết,Hải Phòng,Cửa hàng
+1189,Khách hàng 1189,Phổ thông,Hải Phòng,Website
+1190,Khách hàng 1190,Phổ thông,Hà Nội,Cửa hàng
+1191,Khách hàng 1191,Thân thiết,Hà Nội,Website
+1192,Khách hàng 1192,Phổ thông,TP.HCM,App di động
+1193,Khách hàng 1193,Phổ thông,Cần Thơ,App di động
+1194,Khách hàng 1194,Thân thiết,Hải Phòng,Website
+1195,Khách hàng 1195,Phổ thông,TP.HCM,Mạng xã hội
+1196,Khách hàng 1196,Phổ thông,Đà Nẵng,App di động
+1197,Khách hàng 1197,Phổ thông,Bình Dương,Website
+1198,Khách hàng 1198,Phổ thông,TP.HCM,Cửa hàng
+1199,Khách hàng 1199,VIP,Hà Nội,Cửa hàng
+1200,Khách hàng 1200,Phổ thông,Hải Phòng,Mạng xã hội
+KH-CORP-01,Khách doanh nghiệp 01,VIP,Hà Nội,Cửa hàng
+1006,Khách hàng 1006,Phổ thông,Bình Dương,Mạng xã hội
+1013,Khách hàng 1013,Phổ thông,Bình Dương,Mạng xã hội
+,Bản ghi trống,Phổ thông,Hà Nội,Website

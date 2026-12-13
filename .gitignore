@@ -1,0 +1,33 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Runtime data, secrets, and logs
+.env
+.env.*
+storage/
+*.log
+*.sqlite3-wal
+*.sqlite3-shm
+*.duckdb.wal
+
+# Archives and internal design assets
+*.zip
+Asset-Kit-v2/
+ASSET-STUDIO.html
+ASSETS.md
+40-prompts.txt
+
+# OS and IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
